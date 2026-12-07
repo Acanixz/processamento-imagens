@@ -1,0 +1,281 @@
+{
+ "modelo_final": "cnn32_clahe",
+ "piso_ruido_pp": 0.22999999999999687,
+ "tabela_geral": [
+  {
+   "modelo": "cnn32_sem_filtro",
+   "filtro": "—",
+   "upscaling": "—",
+   "entrada": "32×32",
+   "semente": 42,
+   "acurácia teste (%)": 90.12,
+   "≥ 80%": "✅",
+   "acurácia validação (%)": 91.36000275611876,
+   "épocas": 30,
+   "s/época (mediana)": 21.077766989,
+   "treino (min)": 10.642929908899998,
+   "latência (ms/imagem)": 23.2437764666732,
+   "parâmetros": 1150666
+  },
+  {
+   "modelo": "cnn32_clahe",
+   "filtro": "clahe",
+   "upscaling": "—",
+   "entrada": "32×32",
+   "semente": 42,
+   "acurácia teste (%)": 88.94999999999999,
+   "≥ 80%": "✅",
+   "acurácia validação (%)": 90.46000242233276,
+   "épocas": 30,
+   "s/época (mediana)": 21.04493884800013,
+   "treino (min)": 10.59485872413334,
+   "latência (ms/imagem)": 23.468556166668957,
+   "parâmetros": 1150666
+  },
+  {
+   "modelo": "cnn32_clahe_s2",
+   "filtro": "clahe",
+   "upscaling": "—",
+   "entrada": "32×32",
+   "semente": 43,
+   "acurácia teste (%)": 88.72,
+   "≥ 80%": "✅",
+   "acurácia validação (%)": 90.53999781608582,
+   "épocas": 30,
+   "s/época (mediana)": 21.116930024999878,
+   "treino (min)": 10.627755308533327,
+   "latência (ms/imagem)": 22.975893166646227,
+   "parâmetros": 1150666
+  },
+  {
+   "modelo": "cnn64_bicubica",
+   "filtro": "clahe",
+   "upscaling": "bicubica",
+   "entrada": "64×64",
+   "semente": 42,
+   "acurácia teste (%)": 87.28,
+   "≥ 80%": "✅",
+   "acurácia validação (%)": 88.5200023651123,
+   "épocas": 30,
+   "s/época (mediana)": 68.94930198699967,
+   "treino (min)": 34.789976549166646,
+   "latência (ms/imagem)": 24.864138666665287,
+   "parâmetros": 1150666
+  },
+  {
+   "modelo": "cnn64_fsrcnn",
+   "filtro": "clahe",
+   "upscaling": "fsrcnn",
+   "entrada": "64×64",
+   "semente": 42,
+   "acurácia teste (%)": 87.53999999999999,
+   "≥ 80%": "✅",
+   "acurácia validação (%)": 88.0400002002716,
+   "épocas": 30,
+   "s/época (mediana)": 68.66853040899969,
+   "treino (min)": 35.11158728798335,
+   "latência (ms/imagem)": 24.604542099981092,
+   "parâmetros": 1150666
+  }
+ ],
+ "comparacao": [
+  {
+   "entrada": "sem upscaling (32×32)",
+   "modelo": "cnn32_clahe",
+   "acurácia teste (%)": 88.94999999999999,
+   "Δ vs sem upscaling (p.p.)": 0.0,
+   "p (McNemar vs sem)": NaN,
+   "s/época": 21.04493884800013,
+   "treino (min)": 10.59485872413334,
+   "upscaling das 60 000 imagens (s)": 0.0,
+   "latência (ms/imagem)": 23.468556166668957
+  },
+  {
+   "entrada": "bicúbica ×2 (64×64)",
+   "modelo": "cnn64_bicubica",
+   "acurácia teste (%)": 87.28,
+   "Δ vs sem upscaling (p.p.)": -1.6699999999999937,
+   "p (McNemar vs sem)": 3.0058555882835173e-09,
+   "s/época": 68.94930198699967,
+   "treino (min)": 34.789976549166646,
+   "upscaling das 60 000 imagens (s)": 2.690194847999919,
+   "latência (ms/imagem)": 24.864138666665287
+  },
+  {
+   "entrada": "FSRCNN ×2 (64×64)",
+   "modelo": "cnn64_fsrcnn",
+   "acurácia teste (%)": 87.53999999999999,
+   "Δ vs sem upscaling (p.p.)": -1.4100000000000001,
+   "p (McNemar vs sem)": 7.803633163364938e-07,
+   "s/época": 68.66853040899969,
+   "treino (min)": 35.11158728798335,
+   "upscaling das 60 000 imagens (s)": 74.23364300999992,
+   "latência (ms/imagem)": 24.604542099981092
+  }
+ ],
+ "mcnemar": [
+  {
+   "comparação": "efeito do tamanho (bicúbica × sem)",
+   "A": "cnn32_clahe",
+   "B": "cnn64_bicubica",
+   "acc A (%)": 88.94999999999999,
+   "acc B (%)": 87.28,
+   "Δ B−A (p.p.)": -1.6699999999999937,
+   "só A acertou": 478,
+   "só B acertou": 311,
+   "p": 3.0058555882835173e-09,
+   "p (Holm)": 1.5029277941417588e-08,
+   "conclusão": "significativa"
+  },
+  {
+   "comparação": "efeito da super-resolução (FSRCNN × bicúbica)",
+   "A": "cnn64_bicubica",
+   "B": "cnn64_fsrcnn",
+   "acc A (%)": 87.28,
+   "acc B (%)": 87.53999999999999,
+   "Δ B−A (p.p.)": 0.25999999999999357,
+   "só A acertou": 278,
+   "só B acertou": 304,
+   "p": 0.30006501338113967,
+   "p (Holm)": 0.6001300267622793,
+   "conclusão": "não significativa"
+  },
+  {
+   "comparação": "sem × com upscaling (FSRCNN)",
+   "A": "cnn32_clahe",
+   "B": "cnn64_fsrcnn",
+   "acc A (%)": 88.94999999999999,
+   "acc B (%)": 87.53999999999999,
+   "Δ B−A (p.p.)": -1.4100000000000001,
+   "só A acertou": 474,
+   "só B acertou": 333,
+   "p": 7.803633163364938e-07,
+   "p (Holm)": 3.121453265345975e-06,
+   "conclusão": "significativa"
+  },
+  {
+   "comparação": "efeito do CLAHE (com × sem filtro)",
+   "A": "cnn32_sem_filtro",
+   "B": "cnn32_clahe",
+   "acc A (%)": 90.12,
+   "acc B (%)": 88.94999999999999,
+   "Δ B−A (p.p.)": -1.1700000000000044,
+   "só A acertou": 376,
+   "só B acertou": 259,
+   "p": 3.918357912759594e-06,
+   "p (Holm)": 1.1755073738278782e-05,
+   "conclusão": "significativa"
+  },
+  {
+   "comparação": "piso de ruído (semente 42 × 43)",
+   "A": "cnn32_clahe",
+   "B": "cnn32_clahe_s2",
+   "acc A (%)": 88.94999999999999,
+   "acc B (%)": 88.72,
+   "Δ B−A (p.p.)": -0.22999999999999687,
+   "só A acertou": 303,
+   "só B acertou": 280,
+   "p": 0.3622297890371224,
+   "p (Holm)": 0.6001300267622793,
+   "conclusão": "referência"
+  }
+ ],
+ "robustez": [
+  {
+   "corrupção": "baixo contraste (fator a)",
+   "nível": 1.0,
+   "cnn32_sem_filtro": 90.12,
+   "cnn32_clahe": 88.94999999999999,
+   "Δ CLAHE − sem filtro (p.p.)": -1.170000000000016
+  },
+  {
+   "corrupção": "baixo contraste (fator a)",
+   "nível": 0.5,
+   "cnn32_sem_filtro": 84.54,
+   "cnn32_clahe": 85.72,
+   "Δ CLAHE − sem filtro (p.p.)": 1.1799999999999926
+  },
+  {
+   "corrupção": "baixo contraste (fator a)",
+   "nível": 0.3,
+   "cnn32_sem_filtro": 65.71000000000001,
+   "cnn32_clahe": 75.05,
+   "Δ CLAHE − sem filtro (p.p.)": 9.33999999999999
+  },
+  {
+   "corrupção": "baixo contraste (fator a)",
+   "nível": 0.15,
+   "cnn32_sem_filtro": 25.86,
+   "cnn32_clahe": 36.33,
+   "Δ CLAHE − sem filtro (p.p.)": 10.469999999999999
+  },
+  {
+   "corrupção": "escurecida (γ)",
+   "nível": 1.0,
+   "cnn32_sem_filtro": 90.12,
+   "cnn32_clahe": 88.94999999999999,
+   "Δ CLAHE − sem filtro (p.p.)": -1.170000000000016
+  },
+  {
+   "corrupção": "escurecida (γ)",
+   "nível": 1.5,
+   "cnn32_sem_filtro": 88.19,
+   "cnn32_clahe": 87.91,
+   "Δ CLAHE − sem filtro (p.p.)": -0.28000000000000114
+  },
+  {
+   "corrupção": "escurecida (γ)",
+   "nível": 2.2,
+   "cnn32_sem_filtro": 83.6,
+   "cnn32_clahe": 83.84,
+   "Δ CLAHE − sem filtro (p.p.)": 0.2400000000000091
+  },
+  {
+   "corrupção": "escurecida (γ)",
+   "nível": 3.0,
+   "cnn32_sem_filtro": 75.6,
+   "cnn32_clahe": 76.48,
+   "Δ CLAHE − sem filtro (p.p.)": 0.8800000000000097
+  },
+  {
+   "corrupção": "clareada (γ)",
+   "nível": 1.0,
+   "cnn32_sem_filtro": 90.12,
+   "cnn32_clahe": 88.94999999999999,
+   "Δ CLAHE − sem filtro (p.p.)": -1.170000000000016
+  },
+  {
+   "corrupção": "clareada (γ)",
+   "nível": 0.67,
+   "cnn32_sem_filtro": 89.42,
+   "cnn32_clahe": 88.59,
+   "Δ CLAHE − sem filtro (p.p.)": -0.8299999999999983
+  },
+  {
+   "corrupção": "clareada (γ)",
+   "nível": 0.45,
+   "cnn32_sem_filtro": 86.39,
+   "cnn32_clahe": 86.08,
+   "Δ CLAHE − sem filtro (p.p.)": -0.3100000000000023
+  },
+  {
+   "corrupção": "clareada (γ)",
+   "nível": 0.3,
+   "cnn32_sem_filtro": 78.49000000000001,
+   "cnn32_clahe": 81.15,
+   "Δ CLAHE − sem filtro (p.p.)": 2.6599999999999966
+  }
+ ],
+ "acuracia_por_classe_final": {
+  "avião": 0.903,
+  "automóvel": 0.958,
+  "pássaro": 0.819,
+  "gato": 0.728,
+  "cervo": 0.89,
+  "cachorro": 0.839,
+  "sapo": 0.95,
+  "cavalo": 0.917,
+  "navio": 0.94,
+  "caminhão": 0.951
+ }
+}

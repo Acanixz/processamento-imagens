@@ -1,0 +1,124 @@
+{
+ "tabela": [
+  {
+   "método": "vizinho",
+   "tipo": "interpolação",
+   "nº imagens": 300,
+   "PSNR-Y (dB)": 24.088055908407725,
+   "SSIM-Y": 0.849426361657181,
+   "PSNR-RGB (dB)": 23.952735528476428,
+   "PSNR-Y c/ CLAHE (dB)": 21.066063988196312,
+   "PSNR-Y nas 30 do EDSR": 23.98548748113485,
+   "ganho vs bicúbica (dB)": -2.214081164073576,
+   "IC 95% do ganho": "[-2.31, -2.12]",
+   "ms/imagem (32→64)": 0.009409345000221947,
+   "min p/ 60 000": 0.009409345000221947
+  },
+  {
+   "método": "bilinear",
+   "tipo": "interpolação",
+   "nº imagens": 300,
+   "PSNR-Y (dB)": 24.7256500361835,
+   "SSIM-Y": 0.8426895821947085,
+   "PSNR-RGB (dB)": 24.604926275027605,
+   "PSNR-Y c/ CLAHE (dB)": 21.619889375515505,
+   "PSNR-Y nas 30 do EDSR": 24.644537960152082,
+   "ganho vs bicúbica (dB)": -1.5764870362978038,
+   "IC 95% do ganho": "[-1.63, -1.53]",
+   "ms/imagem (32→64)": 0.012546360001124413,
+   "min p/ 60 000": 0.012546360001124413
+  },
+  {
+   "método": "bicubica",
+   "tipo": "interpolação",
+   "nº imagens": 300,
+   "PSNR-Y (dB)": 26.302137072481305,
+   "SSIM-Y": 0.8915243677324645,
+   "PSNR-RGB (dB)": 26.193269949370485,
+   "PSNR-Y c/ CLAHE (dB)": 23.105975426557734,
+   "PSNR-Y nas 30 do EDSR": 26.26154756523352,
+   "ganho vs bicúbica (dB)": 0.0,
+   "IC 95% do ganho": "[+0.00, +0.00]",
+   "ms/imagem (32→64)": 0.020516834999853018,
+   "min p/ 60 000": 0.020516834999853018
+  },
+  {
+   "método": "lanczos",
+   "tipo": "interpolação",
+   "nº imagens": 300,
+   "PSNR-Y (dB)": 26.508785721332554,
+   "SSIM-Y": 0.8957983297148724,
+   "PSNR-RGB (dB)": 26.404629893290497,
+   "PSNR-Y c/ CLAHE (dB)": 23.291468883829037,
+   "PSNR-Y nas 30 do EDSR": 26.439990216101283,
+   "ganho vs bicúbica (dB)": 0.20664864885125023,
+   "IC 95% do ganho": "[+0.19, +0.23]",
+   "ms/imagem (32→64)": 0.14169150999805424,
+   "min p/ 60 000": 0.14169150999805424
+  },
+  {
+   "método": "espcn",
+   "tipo": "rede (SR)",
+   "nº imagens": 300,
+   "PSNR-Y (dB)": 26.728325542865015,
+   "SSIM-Y": 0.8970228016711735,
+   "PSNR-RGB (dB)": 26.48096081593908,
+   "PSNR-Y c/ CLAHE (dB)": 23.512175700034287,
+   "PSNR-Y nas 30 do EDSR": 26.65787200001892,
+   "ganho vs bicúbica (dB)": 0.42618847038371266,
+   "IC 95% do ganho": "[+0.37, +0.48]",
+   "ms/imagem (32→64)": 1.168473879999965,
+   "min p/ 60 000": 1.168473879999965
+  },
+  {
+   "método": "fsrcnn",
+   "tipo": "rede (SR)",
+   "nº imagens": 300,
+   "PSNR-Y (dB)": 26.912828916252373,
+   "SSIM-Y": 0.9016196110751783,
+   "PSNR-RGB (dB)": 26.646490323262512,
+   "PSNR-Y c/ CLAHE (dB)": 23.674918655519416,
+   "PSNR-Y nas 30 do EDSR": 26.85659538164215,
+   "ganho vs bicúbica (dB)": 0.6106918437710671,
+   "IC 95% do ganho": "[+0.55, +0.67]",
+   "ms/imagem (32→64)": 1.6782208249992436,
+   "min p/ 60 000": 1.6782208249992436
+  },
+  {
+   "método": "lapsrn",
+   "tipo": "rede (SR)",
+   "nº imagens": 300,
+   "PSNR-Y (dB)": 26.271427218178,
+   "SSIM-Y": 0.8900898603462227,
+   "PSNR-RGB (dB)": 26.048123230214657,
+   "PSNR-Y c/ CLAHE (dB)": 23.107181302527255,
+   "PSNR-Y nas 30 do EDSR": 26.21063010651547,
+   "ganho vs bicúbica (dB)": -0.03070985430329967,
+   "IC 95% do ganho": "[-0.08, +0.02]",
+   "ms/imagem (32→64)": 10.74587469500102,
+   "min p/ 60 000": 10.74587469500102
+  },
+  {
+   "método": "edsr",
+   "tipo": "rede (SR)",
+   "nº imagens": 30,
+   "PSNR-Y (dB)": 27.475127816161695,
+   "SSIM-Y": 0.91457697257016,
+   "PSNR-RGB (dB)": 27.294292076695992,
+   "PSNR-Y c/ CLAHE (dB)": 24.26110798129862,
+   "PSNR-Y nas 30 do EDSR": 27.475127816161695,
+   "ganho vs bicúbica (dB)": 1.2135802509281766,
+   "IC 95% do ganho": "[+0.99, +1.47]",
+   "ms/imagem (32→64)": 685.3025700333243,
+   "min p/ 60 000": 685.3025700333243
+  }
+ ],
+ "metodo_sr": "fsrcnn",
+ "viaveis": [
+  "espcn",
+  "fsrcnn"
+ ],
+ "empatadas": [
+  "fsrcnn"
+ ]
+}
